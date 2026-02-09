@@ -79,33 +79,35 @@
       border-radius: var(--radius);
       padding:16px;
     }
-    .diceRow{
-      display:flex;
-      gap:14px;
-      align-items:center;
-      justify-content:center;
-      padding:8px 0 4px;
-    }
+  .diceRow{
+    display:flex;
+    gap:14px;
+    align-items:center;
+    justify-content:center;
+    padding:8px 0 4px;
+    flex-wrap: wrap;              /* 重要：狭い時は折り返す */
+  }
 
-    /* --- 立体サイコロ --- */
-    .die{
-      width:min(170px, 38vw);
-      aspect-ratio: 1 / 1;
-      border-radius: 26px;
-      position:relative;
-      display:grid;
-      place-items:center;
+  /* サイコロは“画面幅に合わせて”縮む */
+  .die{
+    width: clamp(140px, 38vw, 170px);   /* min 140 / 通常 38vw / max 170 */
+    aspect-ratio: 1 / 1;
+    border-radius: 26px;
+    position:relative;
+    display:grid;
+    place-items:center;
 
-      background:
-        radial-gradient(120px 100px at 30% 25%, rgba(255,255,255,.95) 0%, rgba(255,255,255,.75) 35%, rgba(255,255,255,.20) 70%, rgba(255,255,255,0) 75%),
-        linear-gradient(180deg, rgba(255,255,255,.96), rgba(238,244,255,.92));
-      border: 1px solid rgba(0,0,0,.18);
-      box-shadow:
-        0 28px 55px rgba(0,0,0,.42),
-        inset 0 2px 0 rgba(255,255,255,.85),
-        inset 0 -10px 20px rgba(0,0,0,.08);
-      transform: translateZ(0);
-    }
+    background:
+      radial-gradient(120px 100px at 30% 25%, rgba(255,255,255,.95) 0%, rgba(255,255,255,.75) 35%, rgba(255,255,255,.20) 70%, rgba(255,255,255,0) 75%),
+      linear-gradient(180deg, rgba(255,255,255,.96), rgba(238,244,255,.92));
+    border: 1px solid rgba(0,0,0,.18);
+    box-shadow:
+      0 28px 55px rgba(0,0,0,.42),
+      inset 0 2px 0 rgba(255,255,255,.85),
+      inset 0 -10px 20px rgba(0,0,0,.08);
+    transform: translateZ(0);
+  }
+
     .die::before{
       content:"";
       position:absolute;
@@ -230,12 +232,22 @@
     }
     .toast.show{ opacity:1; }
 
+    .app { overflow: hidden; }
+
+
     @media (max-width:520px){
       .grid{ grid-template-columns: 1fr; }
       button{ width:100%; }
       .die{ width:min(220px, 70vw); }
     }
-
+    @media (max-width: 420px){
+      .diceRow{
+        flex-direction: column;
+      }
+      .die{
+        width: min(72vw, 240px);
+      }
+    }
     /* 振ってる感 */
     .rolling{
       animation: wobble .22s ease-in-out infinite;
